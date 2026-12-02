@@ -1,35 +1,62 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FlaskConical } from 'lucide-react'
-import { thesis, researchInterests } from '../data/research.js'
+import { FlaskConical, HelpCircle, Target } from 'lucide-react'
+import { theses, researchInterests } from '../data/research.js'
 
-export default function Research() {
+function FeaturedThesis({ item, idx }) {
   return (
-    <section id="research" className="py-24 px-5 sm:px-8">
-      <div className="max-w-content mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-10">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="card p-7"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-10 w-10 rounded-xl bg-accent-dark/10 flex items-center justify-center text-accent dark:text-accent-dark">
-              <FlaskConical size={18} />
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay: idx * 0.08 }}
+      className="relative rounded-2xl border border-accent-dark/30 bg-surface dark:bg-surface-dark overflow-hidden"
+    >
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-accent-dark" />
+      <div className="p-7 sm:p-9">
+        <div className="flex flex-wrap items-center gap-3 mb-5">
+          <span className="inline-flex items-center gap-2 rounded-full bg-accent-dark/10 px-3 py-1 text-xs font-semibold tracking-wide text-accent dark:text-accent-dark">
+            <FlaskConical size={14} /> {item.status.toUpperCase()}
+          </span>
+          <span className="tag">{item.category}</span>
+        </div>
+
+        <h3 className="text-xl sm:text-2xl font-bold text-ink dark:text-ink-dark leading-snug mb-1">
+          {item.title}
+        </h3>
+        <p className="text-accent dark:text-accent-dark font-medium mb-5">{item.subtitle}</p>
+
+        <p className="text-muted dark:text-muted-dark leading-relaxed mb-6">{item.overview}</p>
+
+        <div className="grid sm:grid-cols-2 gap-5 mb-6">
+          <div className="flex gap-3">
+            <HelpCircle size={18} className="text-accent dark:text-accent-dark shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-ink dark:text-ink-dark mb-1">
+                Main research question
+              </p>
+              <p className="text-sm text-muted dark:text-muted-dark leading-relaxed">
+                {item.mainQuestion}
+              </p>
             </div>
-            <span className="tag">{thesis.status}</span>
           </div>
+          <div className="flex gap-3">
+            <Target size={18} className="text-accent dark:text-accent-dark shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-ink dark:text-ink-dark mb-1">
+                Research goal
+              </p>
+              <p className="text-sm text-muted dark:text-muted-dark leading-relaxed">
+                {item.goal}
+              </p>
+            </div>
+          </div>
+        </div>
 
-          <h3 className="text-xl font-semibold text-ink dark:text-ink-dark leading-snug mb-4">
-            {thesis.title}
-          </h3>
-
-          <p className="text-sm font-medium text-muted dark:text-muted-dark mb-2">
-            Research focus
-          </p>
+        <div className="mb-6">
+          <p className="text-sm font-semibold text-ink dark:text-ink-dark mb-2">Research focus</p>
           <ul className="grid sm:grid-cols-2 gap-2">
-            {thesis.focus.map((f) => (
+            {item.focus.map((f) => (
               <li
                 key={f}
                 className="text-sm text-muted dark:text-muted-dark flex items-start gap-2"
@@ -39,22 +66,44 @@ export default function Research() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {item.tags.map((t) => (
+            <span key={t} className="tag">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+export default function Research() {
+  return (
+    <section id="research" className="py-24 px-5 sm:px-8">
+      <div className="max-w-content mx-auto">
+        <p className="section-label mb-3">Featured Research</p>
+        <h2 className="section-title mb-3">Ongoing theses &amp; research interests</h2>
+        <p className="text-muted dark:text-muted-dark max-w-2xl mb-10">
+          A dedicated look at my ongoing undergraduate thesis work, alongside the broader
+          research areas I&apos;m exploring.
+        </p>
+
+        <div className="flex flex-col gap-8 mb-10">
+          {theses.map((item, idx) => (
+            <FeaturedThesis key={item.id} item={item} idx={idx} />
+          ))}
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.4 }}
+          className="card p-6"
         >
-          <p className="section-label mb-3">Research</p>
-          <h2 className="section-title mb-5">Ongoing thesis &amp; interests</h2>
-          <p className="text-muted dark:text-muted-dark leading-relaxed mb-6">
-            My undergraduate thesis looks at what drives Software Engineering students to adopt
-            DevOps practices, using survey data and an explainable machine learning approach so
-            the predictions stay interpretable rather than being a black box.
-          </p>
-
           <p className="text-sm font-medium text-ink dark:text-ink-dark mb-3">
             Research interests
           </p>

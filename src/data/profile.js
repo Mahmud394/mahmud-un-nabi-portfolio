@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Mahmud Un Nabi',
   brand: 'MAHMUD',
-  tagline: 'Building software. Solving problems. Exploring intelligence.',
+  tagline: 'Building Software. Exploring Intelligence. Solving Real-World Problems.',
   label: 'Software Engineering Student',
   roles: [
     'Software Engineering Student',
@@ -11,11 +11,11 @@ export const profile = {
     'Machine Learning Research Enthusiast',
   ],
   intro:
-    "I'm a Software Engineering student majoring in Data Science at Daffodil International University. I enjoy building practical software solutions, solving programming problems, and exploring Artificial Intelligence and Machine Learning. My goal is to combine software engineering with data-driven technologies to build meaningful products.",
+    "I'm a Software Engineering student majoring in Data Science at Daffodil International University, working across three areas: full stack software development, machine learning and deep learning experimentation, and academic research. I enjoy building practical software solutions, solving programming problems, and exploring Artificial Intelligence and Machine Learning. My goal is to combine software engineering with data-driven technologies to build meaningful products.",
   about: [
     "I'm currently pursuing my undergraduate degree in Software Engineering, with a major in Data Science, at Daffodil International University. Along the way, I've developed a strong interest in full stack development — building complete, working applications from the database up to the user interface.",
-    "Outside of coursework, I spend a lot of time on competitive programming, which has sharpened how I think about algorithms, edge cases, and efficient problem-solving. I also enjoy exploring Artificial Intelligence and Machine Learning, and I'm currently working on an undergraduate thesis that applies explainable machine learning to a real software engineering education question.",
-    "I like building practical projects that combine these interests — web applications with real features, not just demos — and I'm always looking for the next problem worth solving.",
+    "Outside of coursework, I spend a lot of time on competitive programming, which has sharpened how I think about algorithms, edge cases, and efficient problem-solving. I also work on machine learning and deep learning projects — from exploratory data analysis to training and evaluating neural networks — and I'm currently working on two undergraduate theses — one that audits whether very high reported ML accuracies hold up under stricter, more realistic data-splitting strategies, and another on DevOps adoption intention among Software Engineering students.",
+    "I like building practical projects that combine these interests — web applications with real features and ML experiments with honest, unembellished results — and I'm always looking for the next problem worth solving.",
   ],
   location: 'Bangladesh',
   email: 'unmahmud@gmail.com',
